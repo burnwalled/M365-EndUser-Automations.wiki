@@ -22,17 +22,17 @@ Action: When a new email arrives (V3)
 
 Folder: Inbox
 
-To: <blank>
+To: blank
 
-CC: <blank>
+CC: blank
 
-To or CC: <blank>
+To or CC: blank
 
-From: <blank>
+From: blank
 
 Include attachments: Yes
 
-Subject filter: <blank>
+Subject filter: blank
 
 Importance: High
 
@@ -75,8 +75,13 @@ Summary: "Body Preview" object of the email item that triggered the flow.
 IsAlert: No
 
 ### Adaptive card code
+The adaptive card is created with the [Microsoft Adaptive card designer](https://adaptivecards.io/designer/).
+Adaptive card version: 1.2.
+Code language: JSON.
 
-`{
+
+```
+{
     "type": "AdaptiveCard",
     "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
     "version": "1.2",
@@ -252,4 +257,5 @@ IsAlert: No
             ]
         }
     ]
-}`
+}
+```
