@@ -1,0 +1,243 @@
+# Post important email as adaptive card in a Teams chat
+
+## Documentation index
+* [Connectors](https://github.com/burnwalled/M365-EndUser-Automations/wiki/_new#connectors-used)
+* [Step 1 - Trigger](https://github.com/burnwalled/M365-EndUser-Automations/wiki/_new#step-1---trigger)
+* [Step 2 - Get my profile](https://github.com/burnwalled/M365-EndUser-Automations/wiki/_new#step-2---get-my-profile)
+* [Step 3 - Html to text](https://github.com/burnwalled/M365-EndUser-Automations/wiki/_new#step-3---html-to-text)
+* [Step 4 - Post your adaptive card as Flow bot to a user](https://github.com/burnwalled/M365-EndUser-Automations/wiki/_new#step-4---post-your-adaptive-card-as-the-flow-bot-to-a-user)
+* [Adaptive card code](https://github.com/burnwalled/M365-EndUser-Automations/wiki/_new#adaptive-card-code)
+
+### Connectors used
+* Office 365 Outlook
+* Office 365 Users
+* Content conversion
+* Microsoft Teams
+
+![Connectors](https://raw.githubusercontent.com/burnwalled/M365-EndUser-Automations/main/Misc/Important%20email%20to%20Teams/connectors.PNG)
+
+### Step 1 - Trigger
+Connector: Office 365 Outlook
+Action: When a new email arrives (V3)
+
+Folder: Inbox
+To: <blank>
+CC: <blank>
+To or CC: <blank>
+From: <blank>
+Include attachments: Yes
+Subject filter: <blank>
+Importance: High
+Only with attachments: No
+
+Comment: Flow will be triggered when a new email arrives to the inbox folder of the user who has this flow installed and the email is marked as high importance.
+
+![Screenshot of "When new email arrives (V3)"](https://raw.githubusercontent.com/burnwalled/M365-EndUser-Automations/main/Misc/Important%20email%20to%20Teams/trigger.PNG)
+
+### Step 2 - Get my profile 
+Connector: Office 365 profiles
+Action: Get my profile (V2)
+
+Comment: Loads the profile of the user running the flow which we can use in later steps. Makes it possible for us to not hardcode this flow to a specific user for easier export/imports of the flow.
+
+![Screenshot of "Get my profile (V2)"](https://raw.githubusercontent.com/burnwalled/M365-EndUser-Automations/main/Misc/Important%20email%20to%20Teams/getmyprofile.PNG)
+
+### Step 3 - Html to text
+Connector: Content conversion
+Action: Html to text (preview)
+
+Content: Body of the email item that triggered the flow.
+
+Comment: Since most of todays email comes in HTML format with this action all htlm tags are removed and the email message is in clean text and makes it easier to read the message in the next step.
+
+![Screenshot of "Html to text"](https://raw.githubusercontent.com/burnwalled/M365-EndUser-Automations/main/Misc/Important%20email%20to%20Teams/htmltotext.PNG)
+
+### Step 4 - Post your adaptive card as the Flow bot to a user
+Connector: Microsoft Teams
+Action: Post your adaptive card as the Flow bot to a user (preview)
+
+Recipient: "Mail" object from "Get my profile" action
+Message: Adaptive card code
+Headline: "Subject" object of the email item that triggered the flow.
+Summary: "Body Preview" object of the email item that triggered the flow.
+IsAlert: No
+
+### Adaptive card code
+
+`{
+    "type": "AdaptiveCard",
+    "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+    "version": "1.2",
+    "body": [
+        {
+            "type": "TextBlock",
+            "text": "Email subject: @{triggerOutputs()?['body/subject']}",
+            "wrap": true,
+            "id": "Subject",
+            "weight": "Bolder",
+            "color": "Attention"
+        },
+        {
+            "type": "ColumnSet",
+            "columns": [
+                {
+                    "type": "Column",
+                    "width": "50px",
+                    "items": [
+                        {
+                            "type": "TextBlock",
+                            "text": "From:",
+                            "wrap": true,
+                            "id": "From"
+                        }
+                    ]
+                },
+                {
+                    "type": "Column",
+                    "width": "stretch",
+                    "items": [
+                        {
+                            "type": "TextBlock",
+                            "text": "@{triggerOutputs()?['body/from']}",
+                            "wrap": true,
+                            "id": "From2",
+                            "height": "stretch"
+                        }
+                    ]
+                }
+            ],
+            "spacing": "Small"
+        },
+        {
+            "type": "ColumnSet",
+            "columns": [
+                {
+                    "type": "Column",
+                    "width": "50px",
+                    "items": [
+                        {
+                            "type": "TextBlock",
+                            "text": "To:",
+                            "wrap": true,
+                            "id": "To"
+                        }
+                    ]
+                },
+                {
+                    "type": "Column",
+                    "width": "stretch",
+                    "items": [
+                        {
+                            "type": "TextBlock",
+                            "text": "@{triggerOutputs()?['body/toRecipients']}",
+                            "wrap": true,
+                            "id": "To2"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "ColumnSet",
+            "columns": [
+                {
+                    "type": "Column",
+                    "width": "50px",
+                    "items": [
+                        {
+                            "type": "TextBlock",
+                            "text": "CC:",
+                            "wrap": true,
+                            "id": "CC"
+                        }
+                    ]
+                },
+                {
+                    "type": "Column",
+                    "width": "stretch",
+                    "items": [
+                        {
+                            "type": "TextBlock",
+                            "text": "@{triggerOutputs()?['body/ccRecipients']}",
+                            "wrap": true,
+                            "id": "CC2"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "ColumnSet",
+            "columns": [
+                {
+                    "type": "Column",
+                    "width": "150px",
+                    "items": [
+                        {
+                            "type": "TextBlock",
+                            "text": "Received:",
+                            "wrap": true,
+                            "id": "Received"
+                        },
+                        {
+                            "type": "TextBlock",
+                            "text": "Has attachments:",
+                            "wrap": true,
+                            "id": "Attach"
+                        }
+                    ]
+                },
+                {
+                    "type": "Column",
+                    "width": "stretch",
+                    "items": [
+                        {
+                            "type": "TextBlock",
+                            "text": "@{triggerOutputs()?['body/receivedDateTime']}",
+                            "wrap": true,
+                            "id": "RecDate"
+                        },
+                        {
+                            "type": "TextBlock",
+                            "text": "@{triggerOutputs()?['body/hasAttachments']}",
+                            "wrap": true,
+                            "id": "Attachments"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "TextBlock",
+            "text": "Message:",
+            "wrap": true,
+            "weight": "Bolder"
+        },
+        {
+            "type": "TextBlock",
+            "text": "@{outputs('Html_to_text')?['body']}",
+            "wrap": true,
+            "id": "EmailBody"
+        },
+        {
+            "type": "ActionSet",
+            "actions": [
+                {
+                    "type": "Action.OpenUrl",
+                    "title": "Chatt with @{triggerOutputs()?['body/from']}",
+                    "url": "https://teams.microsoft.com/l/chat/0/0?users=@{triggerOutputs()?['body/from']}"
+                }
+            ]
+        },
+        {
+            "type": "ActionSet",
+            "actions": [
+                {
+                    "type": "Action.OpenUrl",
+                    "title": "Open your email inbox",
+                    "url": "https://outlook.office.com/mail/"
+                }
+            ]
+        }
+    ]
+}`
