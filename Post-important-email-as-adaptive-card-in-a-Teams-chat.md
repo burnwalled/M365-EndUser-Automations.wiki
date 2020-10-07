@@ -281,3 +281,27 @@ Code language: JSON
 ***
 ### Adaptive card configuration
 The card is built with multiple textblocks and action buttons. Some textblocks and buttons contains only text to display, and the others contains objects from earlier actions in our flow. 
+Below all textblocks and buttons are highlighted that contains special configuration other then text.
+
+Textblock ID Subject: Contains "Subject" object of the email item that triggered the flow.
+
+Textblock ID From2: Contains "From" object of the email item that triggered the flow.
+
+Textblock ID To2: Contains "To" object of the email item that triggered the flow.
+
+Textblock ID CC2: Contains "CC" object of the email item that triggered the flow.
+
+Textblock ID RecDate: Contains "Received Time" object of the email item that triggered the flow.
+
+Textblock ID Attachments: Contains "Has Attachments" object of the email item that triggered the flow.
+
+Textblock ID From2: Contains "From" object of the email item that triggered the flow.
+
+Textblock ID EmailBody: Contains "The plain text content" object of the "htlm to text" action.
+
+Action button 1 title: Contains text "Chatt with" and "From" object of the email item that triggered the flow.
+
+Action button 1 URL: Contains URL "https://teams.microsoft.com/l/chat/0/0?users=" and "From" object of the email item that triggered the flow.
+
+Action button 2 URL: Contains URL "https://outlook.office.com/mail/".
+
