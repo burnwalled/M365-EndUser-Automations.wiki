@@ -1,12 +1,12 @@
 # Post important email as adaptive card in a Teams chat
 
 ## Documentation index
-* [Connectors](https://github.com/burnwalled/M365-EndUser-Automations/wiki/connectors-used)
-* [Step 1 - Trigger](https://github.com/burnwalled/M365-EndUser-Automations/wiki/step-1---trigger)
-* [Step 2 - Get my profile](https://github.com/burnwalled/M365-EndUser-Automations/wiki/step-2---get-my-profile)
-* [Step 3 - Html to text](https://github.com/burnwalled/M365-EndUser-Automations/wiki/step-3---html-to-text)
-* [Step 4 - Post your adaptive card as Flow bot to a user](https://github.com/burnwalled/M365-EndUser-Automations/wiki/step-4---post-your-adaptive-card-as-the-flow-bot-to-a-user)
-* [Adaptive card code](https://github.com/burnwalled/M365-EndUser-Automations/wiki/adaptive-card-code)
+* [Connectors](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#connectors-used)
+* [Step 1 - Trigger](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#step-1---trigger)
+* [Step 2 - Get my profile](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#step-2---get-my-profile)
+* [Step 3 - Html to text](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#step-3---html-to-text)
+* [Step 4 - Post your adaptive card as Flow bot to a user](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#step-4---post-your-adaptive-card-as-the-flow-bot-to-a-user)
+* [Adaptive card code](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#adaptive-card-code)
 
 ### Connectors used
 * Office 365 Outlook
