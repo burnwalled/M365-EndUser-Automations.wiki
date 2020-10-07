@@ -7,6 +7,7 @@
 * [Step 3 - Html to text](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#step-3---html-to-text)
 * [Step 4 - Post your adaptive card as Flow bot to a user](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#step-4---post-your-adaptive-card-as-the-flow-bot-to-a-user)
 * [Adaptive card code](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#adaptive-card-code)
+* [Adaptive card configuration](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#adaptive-card-configuration)
 
 ### Connectors used
 * Office 365 Outlook
@@ -16,8 +17,11 @@
 
 ![Connectors](https://raw.githubusercontent.com/burnwalled/M365-EndUser-Automations/main/Misc/Important%20email%20to%20Teams/connectors.PNG)
 
+***
+
 ### Step 1 - Trigger
 Connector: Office 365 Outlook
+
 Action: When a new email arrives (V3)
 
 Folder: Inbox
@@ -38,17 +42,22 @@ Importance: High
 
 Only with attachments: No
 
-Comment: Flow will be triggered when a new email arrives to the inbox folder of the user who has this flow installed and the email is marked as high importance.
+**Comment:** Flow will be triggered when a new email arrives to the inbox folder of the user who has this flow installed and the email is marked as high importance.
 
 ![Screenshot of "When new email arrives (V3)"](https://raw.githubusercontent.com/burnwalled/M365-EndUser-Automations/main/Misc/Important%20email%20to%20Teams/trigger.PNG)
 
+***
+
 ### Step 2 - Get my profile 
 Connector: Office 365 profiles
+
 Action: Get my profile (V2)
 
-Comment: Loads the profile of the user running the flow which we can use in later steps. Makes it possible for us to not hardcode this flow to a specific user for easier export/imports of the flow.
+**Comment:** Loads the profile of the user running the flow which we can use in later steps. Makes it possible for us to not hardcode this flow to a specific user for easier export/imports of the flow.
 
 ![Screenshot of "Get my profile (V2)"](https://raw.githubusercontent.com/burnwalled/M365-EndUser-Automations/main/Misc/Important%20email%20to%20Teams/getmyprofile.PNG)
+
+***
 
 ### Step 3 - Html to text
 Connector: Content conversion
@@ -56,17 +65,20 @@ Action: Html to text (preview)
 
 Content: Body of the email item that triggered the flow.
 
-Comment: Since most of todays email comes in HTML format with this action all htlm tags are removed and the email message is in clean text and makes it easier to read the message in the next step.
+**Comment:** Since most of todays email comes in HTML format with this action all htlm tags are removed and the email message is in clean text and makes it easier to read the message in the next step.
 
 ![Screenshot of "Html to text"](https://raw.githubusercontent.com/burnwalled/M365-EndUser-Automations/main/Misc/Important%20email%20to%20Teams/htmltotext.PNG)
 
+***
+
 ### Step 4 - Post your adaptive card as the Flow bot to a user
 Connector: Microsoft Teams
+
 Action: Post your adaptive card as the Flow bot to a user (preview)
 
 Recipient: "Mail" object from "Get my profile" action
 
-Message: Adaptive card code
+Message: [Adaptive card code](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#adaptive-card-code)
 
 Headline: "Subject" object of the email item that triggered the flow.
 
@@ -74,10 +86,16 @@ Summary: "Body Preview" object of the email item that triggered the flow.
 
 IsAlert: No
 
+**Comment:**
+
+***
+
 ### Adaptive card code
 The adaptive card is created with the [Microsoft Adaptive card designer](https://adaptivecards.io/designer/).
-Adaptive card version: 1.2.
-Code language: JSON.
+
+Adaptive card version: 1.2
+
+Code language: JSON
 
 
 ```
@@ -259,3 +277,7 @@ Code language: JSON.
     ]
 }
 ```
+
+***
+### Adaptive card configuration
+The card is built with multiple textblocks and action buttons. Some textblocks and buttons contains only text to display, and the others contains objects from earlier actions in our flow. 
