@@ -1,6 +1,7 @@
 # Post important email as adaptive card in a Teams chat
 
 ### Documentation index
+* [Requirements](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#Requirements)
 * [Connectors](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#connectors-used)
 * [Step 1 - Trigger](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#step-1---trigger)
 * [Step 2 - Get my profile](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#step-2---get-my-profile)
@@ -8,6 +9,14 @@
 * [Step 4 - Post your adaptive card as Flow bot to a user](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#step-4---post-your-adaptive-card-as-the-flow-bot-to-a-user)
 * [Adaptive card code](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#adaptive-card-code)
 * [Adaptive card configuration](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#adaptive-card-configuration)
+
+### Requirements
+* Teams license
+* Power Automate license
+* Exchange Online license
+* Teams app "Flow" installed
+
+***
 
 ### Connectors used
 * Office 365 Outlook
@@ -87,6 +96,8 @@ Summary: "Body Preview" object of the email item that triggered the flow.
 IsAlert: No
 
 **Comment:**
+
+![Screenshot of "Post your own adaptive card..." without code in message](https://raw.githubusercontent.com/burnwalled/M365-EndUser-Automations/main/Misc/Important%20email%20to%20Teams/postadaptivecardasflowbottouser.PNG)
 
 ***
 
@@ -277,7 +288,7 @@ Code language: JSON
     ]
 }
 ```
-
+![Screenshot with code inside "Post your own adaptive card..."](https://raw.githubusercontent.com/burnwalled/M365-EndUser-Automations/main/Misc/Important%20email%20to%20Teams/postadaptivecard.PNG)
 ***
 ### Adaptive card configuration
 The card is built with multiple textblocks and action buttons. Some textblocks and buttons contains only text to display, and the others contains objects from earlier actions in our flow. 
@@ -305,3 +316,4 @@ Action button 1 URL: Contains URL "https://teams.microsoft.com/l/chat/0/0?users=
 
 Action button 2 URL: Contains URL "https://outlook.office.com/mail/".
 
+![Screenshot of posted adaptive card by Flow bot](https://raw.githubusercontent.com/burnwalled/M365-EndUser-Automations/main/Misc/Important%20email%20to%20Teams/postedadaptivecard.PNG)
