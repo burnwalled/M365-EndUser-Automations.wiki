@@ -1,6 +1,6 @@
 # Post important email as adaptive card in a Teams chat
 
-## Documentation index
+### Documentation index
 * [Connectors](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#connectors-used)
 * [Step 1 - Trigger](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#step-1---trigger)
 * [Step 2 - Get my profile](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#step-2---get-my-profile)
