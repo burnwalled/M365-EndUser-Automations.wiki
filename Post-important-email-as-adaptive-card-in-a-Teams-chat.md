@@ -10,6 +10,8 @@
 * [Adaptive card code](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#adaptive-card-code)
 * [Adaptive card configuration](https://github.com/burnwalled/M365-EndUser-Automations/wiki/Post-important-email-as-adaptive-card-in-a-Teams-chat#adaptive-card-configuration)
 
+***
+
 ### Requirements
 * Teams license
 * Power Automate license
