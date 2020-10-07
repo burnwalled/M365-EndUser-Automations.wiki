@@ -21,13 +21,21 @@ Connector: Office 365 Outlook
 Action: When a new email arrives (V3)
 
 Folder: Inbox
+
 To: <blank>
+
 CC: <blank>
+
 To or CC: <blank>
+
 From: <blank>
+
 Include attachments: Yes
+
 Subject filter: <blank>
+
 Importance: High
+
 Only with attachments: No
 
 Comment: Flow will be triggered when a new email arrives to the inbox folder of the user who has this flow installed and the email is marked as high importance.
@@ -57,9 +65,13 @@ Connector: Microsoft Teams
 Action: Post your adaptive card as the Flow bot to a user (preview)
 
 Recipient: "Mail" object from "Get my profile" action
+
 Message: Adaptive card code
+
 Headline: "Subject" object of the email item that triggered the flow.
+
 Summary: "Body Preview" object of the email item that triggered the flow.
+
 IsAlert: No
 
 ### Adaptive card code
